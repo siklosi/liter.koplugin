@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "id": 300002,
+      "url": "search-hit-two",
+      "title": "Search Hit Two",
+      "authorname": "Author Epsilon",
+      "description": "Last hit.",
+      "words_count": 900,
+      "rate_all": 4.0,
+      "view_count": 4,
+      "category": 2,
+      "tags": []
+    }
+  ],
+  "meta": { "pageSize": 50, "total": 51 }
+}

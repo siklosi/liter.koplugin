@@ -1,0 +1,29 @@
+{
+  "meta": { "submissions_count": 2 },
+  "submissions": [
+    {
+      "id": 700003,
+      "url": "tiny-one",
+      "title": "Tiny One",
+      "authorname": "Author Tiny",
+      "description": "Below the filter.",
+      "words_count": 200,
+      "rate_all": 4.0,
+      "view_count": 10,
+      "category": 2,
+      "tags": []
+    },
+    {
+      "id": 700004,
+      "url": "tiny-two",
+      "title": "Tiny Two",
+      "authorname": "Author Tiny",
+      "description": "Also below the filter.",
+      "words_count": 150,
+      "rate_all": 3.5,
+      "view_count": 5,
+      "category": 2,
+      "tags": []
+    }
+  ]
+}

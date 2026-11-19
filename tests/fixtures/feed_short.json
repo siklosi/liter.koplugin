@@ -1,0 +1,29 @@
+{
+  "meta": { "submissions_count": 2 },
+  "submissions": [
+    {
+      "id": 700001,
+      "url": "too-short",
+      "title": "Too Short",
+      "authorname": "Author Short",
+      "description": "A very short piece.",
+      "words_count": 200,
+      "rate_all": 4.0,
+      "view_count": 10,
+      "category": 2,
+      "tags": []
+    },
+    {
+      "id": 700002,
+      "url": "long-enough",
+      "title": "Long Enough",
+      "authorname": "Author Long",
+      "description": "Enough words to pass the filter.",
+      "words_count": 500,
+      "rate_all": 4.5,
+      "view_count": 20,
+      "category": 2,
+      "tags": []
+    }
+  ]
+}

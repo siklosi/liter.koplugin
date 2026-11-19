@@ -1,0 +1,5 @@
+tests/tmp/
+*.tmp
+*.zip
+*.bak
+.DS_Store

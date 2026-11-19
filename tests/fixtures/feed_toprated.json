@@ -1,0 +1,35 @@
+{
+  "current_page": 1,
+  "last_page": 5,
+  "total": 250,
+  "per_page": 50,
+  "data": [
+    {
+      "id": 100001,
+      "url": "safe-story-one",
+      "title": "Safe Story One",
+      "authorname": "Author Alpha",
+      "author": { "username": "Author Alpha" },
+      "description": "A perfectly synthetic test story.",
+      "words_count": 1200,
+      "rate_all": 4.6,
+      "view_count": 1000,
+      "category": 15,
+      "tags": [ { "id": 1, "tag": "romance" } ]
+    },
+    {
+      "id": 100002,
+      "url": "safe-story-two",
+      "title": "Safe Story Two",
+      "authorname": "",
+      "author": { "username": "Author Beta" },
+      "description": "",
+      "words_count": 3200,
+      "rate_all": 4.95,
+      "view_count": 55,
+      "category": 31,
+      "tags": []
+    }
+  ],
+  "meta": { "period_checks": { "year": 1, "month": 1, "week": 1, "allperiod": 1 } }
+}

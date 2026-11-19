@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "id": 300001,
+      "url": "search-hit-one",
+      "title": "Search Hit One",
+      "authorname": "Author Delta",
+      "description": "First hit.",
+      "words_count": 2100,
+      "rate_all": 4.1,
+      "view_count": 12,
+      "category": 2,
+      "tags": []
+    }
+  ],
+  "meta": { "pageSize": 50, "total": 51 }
+}

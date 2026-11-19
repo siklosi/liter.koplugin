@@ -1,0 +1,13 @@
+# Keep Lua sources LF everywhere: they run on Linux e-readers and are edited on
+# Windows too, and a stray CRLF makes diffs noisy.
+* text=auto eol=lf
+*.png binary
+*.zip binary
+
+# Development-only files: left out of `git archive` and GitHub's "Download ZIP",
+# so a copy taken that way is ready to drop into KOReader's plugins directory.
+tests/ export-ignore
+.github/ export-ignore
+.luacheckrc export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

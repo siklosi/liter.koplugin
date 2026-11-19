@@ -1,0 +1,16 @@
+{
+  "meta": { "pages_count": 3 },
+  "submission": {
+    "id": 400001,
+    "url": "three-page-story",
+    "title": "Three Page Story",
+    "authorname": "Author Zeta",
+    "description": "Short and synthetic.",
+    "words_count": 300,
+    "rate_all": 4.2,
+    "view_count": 7,
+    "category": 15,
+    "tags": [ { "id": 2, "tag": "test" } ]
+  },
+  "pageText": "First paragraph of the story.\n\nSecond paragraph with <em>emphasis</em>.\n\n<p align=\"center\">* * *</p>\n\nFourth paragraph."
+}
