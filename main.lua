@@ -102,9 +102,36 @@ local function copyList(list)
     return copy
 end
 
-local function showMessage(text)
-    UIManager:show(InfoMessage:new{ text = text })
+-- Windows this plugin has shown that are not one of its menus: messages,
+-- dialogs and pop-ups.  They are closed when the document closes, so none of
+-- them can outlive the reader and sit on top of KOReader's own dialogs (the
+-- "Exit KOReader?" prompt in particular).
+function LiterPlugin:trackWindow(widget)
+    self.windows = self.windows or {}
+    self.windows[#self.windows + 1] = widget
+    return widget
 end
+
+function LiterPlugin:closeTrackedWindows()
+    if not self.windows then
+        return
+    end
+    for _, widget in ipairs(self.windows) do
+        UIManager:close(widget)
+    end
+    self.windows = {}
+end
+
+function LiterPlugin:showMessage(text)
+    UIManager:show(self:trackWindow(InfoMessage:new{ text = text }))
+end
+
+-- ReaderUI events (this plugin is loaded by the reader as well): drop our
+-- windows with the document.
+function LiterPlugin:onCloseDocument()
+    self:closeTrackedWindows()
+end
+
 
 -- Clean the metadata that KOReader keeps outside the story file.  Used when
 -- FileManager is not available (for example when the plugin is opened from
@@ -742,7 +769,7 @@ function LiterPlugin:settingsItems()
                     ok_text = _("Forget"),
                     ok_callback = function()
                         self:setSeriesFolders({})
-                        showMessage(_("Series folder choices forgotten."))
+                        self:showMessage(_("Series folder choices forgotten."))
                     end,
                 })
             end,
@@ -792,7 +819,7 @@ function LiterPlugin:showInputDialog(options)
         end
         return true
     end
-    UIManager:show(dialog)
+    UIManager:show(self:trackWindow(dialog))
     dialog:onShowKeyboard()
     return dialog
 end
@@ -803,7 +830,7 @@ function LiterPlugin:showSearchDialog(title, hint, callback)
         description = hint,
         callback = function(value)
             if type(value) ~= "string" or value:match("^%s*$") then
-                showMessage(_("Enter something to search for."))
+                self:showMessage(_("Enter something to search for."))
                 return
             end
             callback(value)
@@ -853,7 +880,7 @@ function LiterPlugin:startTagSearch()
         callback = function(value)
             local names = parseTagNames(value)
             if #names == 0 then
-                showMessage(_("Enter a tag to search for."))
+                self:showMessage(_("Enter a tag to search for."))
                 return
             end
             self:showTagPeriodMenu(names)
@@ -912,7 +939,7 @@ function LiterPlugin:showPopularTags()
                 }
             end
             if #items == 0 then
-                showMessage(_("The site returned no tags."))
+                self:showMessage(_("The site returned no tags."))
                 return
             end
             self:createListMenu{
@@ -954,7 +981,7 @@ function LiterPlugin:showURLDialog()
         callback = function(value)
             local slug, message = Scraper.parseStoryURL(value)
             if not slug then
-                showMessage(message)
+                self:showMessage(message)
                 return
             end
             self:openStory({ slug = slug, title = slug })
@@ -1125,7 +1152,7 @@ function LiterPlugin:showStoryDetails(story, saved)
         viewer:onClose()
         return true
     end
-    UIManager:show(viewer)
+    UIManager:show(self:trackWindow(viewer))
 end
 
 function LiterPlugin:closeMenu()
@@ -1811,7 +1838,7 @@ function LiterPlugin:offerSeriesDownload(entry, directory)
         end
     end
     if failed > 0 then
-        showMessage(T(_("Downloaded %1 chapters; %2 failed."), saved, failed))
+        self:showMessage(T(_("Downloaded %1 chapters; %2 failed."), saved, failed))
     end
 
     -- Ask where to start reading, unless this already is the first chapter found
@@ -1858,7 +1885,7 @@ end
 
 function LiterPlugin:openCached(entry)
     if not entry or not Document.exists(entry.path) then
-        showMessage(_("The cached story file is missing."))
+        self:showMessage(_("The cached story file is missing."))
         return
     end
     local index = self:getCache()
@@ -1872,7 +1899,7 @@ end
 function LiterPlugin:continueReading()
     local last = Library.lastOpened(self:getCache())
     if not last or not Document.exists(last.path) then
-        showMessage(_("No cached story has been read yet."))
+        self:showMessage(_("No cached story has been read yet."))
         return
     end
     self:openCached(last)
@@ -1959,7 +1986,7 @@ function LiterPlugin:showCacheSearch()
                 end
             end
             if #items == 0 then
-                showMessage(_("No cached story matches."))
+                self:showMessage(_("No cached story matches."))
                 return
             end
             self:createListMenu{
@@ -2025,7 +2052,7 @@ function LiterPlugin:deleteStoryFile(path)
         return false
     end
     if self.ui and self.ui.document and self.ui.document.file == path then
-        showMessage(_("Close the story before deleting it."))
+        self:showMessage(_("Close the story before deleting it."))
         return false
     end
     if not Document.exists(path) then
@@ -2134,16 +2161,16 @@ end
 function LiterPlugin:openAdjacentChapter(delta)
     local entry = self:currentEntry()
     if not entry then
-        showMessage(_("Open a Literotica story first."))
+        self:showMessage(_("Open a Literotica story first."))
         return
     end
     local key, chapter = Library.seriesOf(entry)
     if not key then
-        showMessage(_("This story does not look like part of a series."))
+        self:showMessage(_("This story does not look like part of a series."))
         return
     end
     if Series.step(chapter, delta) < 1 then
-        showMessage(_("This is the first chapter."))
+        self:showMessage(_("This is the first chapter."))
         return
     end
 
@@ -2195,13 +2222,13 @@ function LiterPlugin:onEndOfBook()
     self.offered_next[file] = true
     local next_entry = Library.neighbour(self:getCache(), entry, 1)
     local next_label = next_entry and select(2, Library.seriesOf(next_entry)) or Series.step(chapter, 1)
-    UIManager:show(ConfirmBox:new{
+    UIManager:show(self:trackWindow(ConfirmBox:new{
         text = T(_("You reached the end of chapter %1. Open chapter %2?"), chapter, next_label),
         ok_text = _("Open"),
         ok_callback = function()
             self:openAdjacentChapter(1)
         end,
-    })
+    }))
 end
 
 function LiterPlugin:clearCache()
@@ -2215,16 +2242,16 @@ function LiterPlugin:clearCache()
     Library.prune(remaining, Document.exists)
     self:setCache(remaining)
     if next(remaining) == nil then
-        showMessage(_("Cached stories deleted."))
+        self:showMessage(_("Cached stories deleted."))
     else
-        showMessage(_("Some cached stories could not be deleted."))
+        self:showMessage(_("Some cached stories could not be deleted."))
     end
 end
 
 function LiterPlugin:openCacheFolder()
     local directory = self:getDownloadDirectory()
     if lfs.attributes(directory, "mode") ~= "directory" then
-        showMessage(_("No Literotica stories have been cached yet."))
+        self:showMessage(_("No Literotica stories have been cached yet."))
         return
     end
     if FileManager.instance then

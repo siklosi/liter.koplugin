@@ -64,6 +64,10 @@ Feed submissions and story details carry `tags`, `description`, `rate_all`,
 - Opening a story: cached file → `ReaderUI:showReader`; otherwise
   `downloadAndOpen` fetches page 1 in a subprocess, asks about the series folder,
   fetches the remaining pages, writes the file and updates the index.
+- Every window the plugin shows (messages, the details pop-up, dialogs, the
+  end-of-chapter prompt) is tracked; the reader instance closes them from
+  `onCloseDocument`, so none of them can outlive the story and end up on top of
+  KOReader's own dialogs. Lists and dialogs also consume Back themselves.
 
 ## Tests
 

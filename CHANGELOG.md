@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: the "You reached the end of chapter N" prompt (and the plugin's other
+  messages and pop-ups) could stay on screen after the story was closed and sit
+  on top of KOReader's own dialogs — including the "Exit KOReader?" prompt, which
+  then seemed to need a click on it. They now close together with the document.
+
 ## 1.0.0
 
 First public release.

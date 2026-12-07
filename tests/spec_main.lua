@@ -1028,4 +1028,37 @@ Runner.test("Back closes the plugin's windows instead of exiting KOReader", func
     ok(UIManager.shown[#UIManager.shown] ~= dialog)
 end)
 
+Runner.test("messages and the end-of-book prompt close with the document", function()
+    resetAll()
+    local plugin = newPlugin()
+
+    plugin:showMessage("Something happened")
+    local message = UIManager.shown[#UIManager.shown]
+    ok(message and message.is_infomessage)
+    plugin:onCloseDocument()
+    ok(UIManager.shown[#UIManager.shown] ~= message)
+
+    -- a chapter that belongs to a series, with the story open
+    os.execute("mkdir -p tests/tmp/home/books/stories")
+    local path = "tests/tmp/home/books/stories/Foo Ch. 01 - 1.html"
+    local file = assert(io.open(path, "wb"))
+    file:write("<html></html>")
+    file:close()
+    plugin:setCache{
+        ["foo-ch-01"] = {
+            slug = "foo-ch-01", title = "Foo Ch. 01", author = "A", path = path,
+            series_key = "a|foo", series_base = "Foo", chapter = 1,
+        },
+    }
+    plugin.ui.document = { file = path }
+    plugin:onEndOfBook()
+
+    local prompt = UIManager.shown[#UIManager.shown]
+    ok(prompt)
+    contains(prompt.text, "You reached the end of chapter 1")
+
+    plugin:onCloseDocument()
+    ok(UIManager.shown[#UIManager.shown] ~= prompt)
+end)
+
 return true
